@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeedForward — Provider Dashboard</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">FeedForward</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="{{ url_for('login') }}" class="muted">Provider</a></li>
+            <li><a href="{{ url_for('login') }}" class="muted">Admin</a></li>
+            <li><a href="{{ url_for('login') }}" class="muted">Volunteer</a></li>
+            <li><a href="{{ url_for('login') }}" class="muted">Logout</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <section class="page-header">
+        <div class="container">
+          <h1>Food Provider Dashboard</h1>
+          <p>Post and update available food for pickup.</p>
+        </div>
+      </section>
+
+      <section class="container grid-2-1">
+      
+        <form class="card form" id="availability-form" method="POST" action="{{ url_for('dashboard_provider') }}" novalidate>
+           <fieldset>
+             <legend>Food Availability</legend>
+             <label for="foodType">Food Type</label>
+             <input id="foodType" name="foodType" type="text" placeholder="Prepared meals, produce, bakery" required />
+             <label for="quantity">Quantity</label>
+             <input id="quantity" name="quantity" type="text" placeholder="e.g., 25 meals or 30 lbs" required />
+             <label for="expiresAt">Pickup Window</label>
+             <input id="expiresAt" name="expiresAt" type="datetime-local" required />
+             <label for="pickupLocation">Pickup Location</label>
+             <input id="pickupLocation" name="pickupLocation" type="text" placeholder="123 Main St, City" required />
+             <label for="notes">Notes</label>
+             <textarea id="notes" name="notes" rows="3" placeholder="Allergens, storage, contact info..."></textarea>
+         </fieldset>
+         <div class="form-actions">
+           <button class="btn btn-primary" type="submit">Submit Availability</button>
+           <button class="btn btn-ghost" type="reset">Reset</button>
+         </div>
+       </form>
+
+       <aside class="card" aria-label="Your Recent Posts">
+         <h2>Your Current Donations ({{ user.name }})</h2>
+         <ul class="list list-divided" id="recent-posts">
+              {% for donation in donations %}
+              <li>
+                  <div class="list-item">
+                     <div>
+                         <strong>{{ donation.food_type }}</strong> — {{ donation.quantity }}
+                         <div class="muted small">
+                              Pickup by: {{ donation.expires_at }} • Status: 
+                             <span class="badge badge-{{ 'success' if donation.status == 'Claimed' else 'warning' }}">{{ donation.status }}</span>
+                             {% if donation.volunteer_id %}
+                                <br>Assigned to: Volunteer {{ donation.volunteer_id }} (Admin notified)
+                             {% endif %}
+                         </div>
+                       </div>
+                   </div>
+               </li>
+            {% endfor %}
+            {% if not donations %}
+                  <p class="muted small" style="padding: 10px;">You have no active donations.</p>
+            {% endif %}
+         </ul>
+       </aside>
+        
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> FeedForward</p>
+      </div>
+    </footer>
+
+  
+  </body>
+  </html>
+
+
+

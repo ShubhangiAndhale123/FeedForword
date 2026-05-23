@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Food distribution platform connecting providers, organizations, and volunteers." />
+    <title>FeedForward — Home</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="FeedForward Home">FeedForward</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="{{ url_for('index') }}" aria-current="page">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="btn btn-primary">Register</a></li>
+            <li><a href="about-contact.html">About/Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Reduce Food Waste. Feed More People.</h1>
+            <p>
+              FeedForward connects <strong>food providers</strong>, <strong>nonprofit organizations</strong>, and
+              <strong>volunteers</strong> to safely redistribute surplus food to those in need.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="register.html">Get Started</a>
+              <a class="btn btn-ghost" href="about-contact.html">Learn More</a>
+            </div>
+          </div>
+          <aside class="hero-aside" aria-label="Quick Links">
+            <ul class="card quick-links">
+              <li>
+                <a href="dashboard-provider.html">Food Provider Dashboard</a>
+              </li>
+              <li>
+                <a href="dashboard-admin.html">Organization Admin Dashboard</a>
+              </li>
+              <li>
+                <a href="dashboard-volunteer.html">Volunteer Dashboard</a>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="mission">
+        <div class="container grid-2">
+          <article>
+            <h2>Our Mission</h2>
+            <p>
+              We aim to create an efficient network that streamlines food rescue and distribution,
+              ensuring nutritious meals reach communities quickly and safely. Together, we can reduce
+              waste and fight hunger.
+            </p>
+          </article>
+          <article class="card">
+            <h3>How It Works</h3>
+            <ol class="steps">
+              <li>Providers post surplus food and pickup windows.</li>
+              <li>Organizations coordinate needs and notify volunteers.</li>
+              <li>Volunteers pick up and distribute to local communities.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container cta-inner">
+          <h2>Join the network</h2>
+          <p>Create an account to start sharing, coordinating, or volunteering today.</p>
+          <a class="btn btn-primary" href="register.html">Create Account</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> FeedForward. All rights reserved.</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="about-contact.html#about">About</a></li>
+            <li><a href="about-contact.html#contact">Contact</a></li>
+            <li><a href="#main">Back to top</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
+  </html>
+
+
+

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeedForward — Volunteer Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #111827;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a[aria-current="page"] {
+      background-color: #1e293b;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      color: #fff;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background-color: #1e293b;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 0.5rem;
+    }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .list-item {
+      background-color: #0f172a;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .list-item strong {
+      color: #fff;
+      display: block;
+      font-size: 1rem;
+    }
+
+    .muted {
+      color: #94a3b8;
+    }
+
+    .small {
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      background-color: #2563eb;
+      border: none;
+      color: #fff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-success {
+      background-color: #22c55e;
+    }
+
+    .btn-success:hover {
+      background-color: #16a34a;
+    }
+
+    .badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .badge-success {
+      background-color: #16a34a;
+      color: #fff;
+    }
+
+    .badge-warning {
+      background-color: #facc15;
+      color: #000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('index') }}" class="brand">FeedForward</a>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('login') }}" class="muted">Provider</a></li>
+        <li><a href="{{ url_for('login') }}" class="muted">Admin</a></li>
+        <li><a href="{{ url_for('dashboard_volunteer') }}" aria-current="page">Volunteer</a></li>
+        <li><a href="{{ url_for('logout') }}" class="muted">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <h1>Volunteer Dashboard</h1>
+      <p>View available pickups and distribution status.</p>
+    </section>
+
+   <section class="grid-2">
+
+  <!-- Available Pickups -->
+  <section class="card">
+    <h2>Available Pickups</h2>
+    <ul class="list">
+      {% for pickup in available_pickups %}
+      <li>
+        <strong>{{ pickup.provider_name }}</strong> — {{ pickup.food_type }} ({{ pickup.quantity }})<br>
+        <span class="muted small">Pickup by {{ pickup.expires_at.split('T')|join(' ') }}</span><br>
+        <form method="POST" action="{{ url_for('claim_donation', donation_id=pickup.id) }}">
+          <button type="submit" class="btn">Claim</button>
+        </form>
+      </li>
+      {% endfor %}
+      {% if not available_pickups %}
+      <p class="muted small">No available pickups right now.</p>
+      {% endif %}
+    </ul>
+  </section>
+
+  <!-- Distribution Status -->
+  <section class="card">
+    <h2>Distribution Status</h2>
+    <ul class="list">
+      {% for pickup in my_pickups %}
+      <li>
+        <strong>{{ pickup.provider_name }}</strong> — {{ pickup.food_type }} ({{ pickup.quantity }})<br>
+        Status: 
+        <span class="badge {% if pickup.status == 'Completed' %}badge-success{% else %}badge-warning{% endif %}">
+          {{ pickup.status }}
+        </span>
+        {% if pickup.status != 'Completed' %}
+        <form method="POST" action="{{ url_for('complete_donation', donation_id=pickup.id) }}" style="display:inline;">
+          <button type="submit" class="btn btn-success">Mark Complete</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+      {% if not my_pickups %}
+      <p class="muted small">No claimed pickups yet.</p>
+      {% endif %}
+    </ul>
+    </section>
+</section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> FeedForward
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

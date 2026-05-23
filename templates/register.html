@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeedForward — Register</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="brand">FeedForward</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" aria-current="page" class="btn btn-primary">Register</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <section class="page-header">
+        <div class="container">
+          <h1>Create your account</h1>
+          <p>Choose a role to get the right tools for your mission.</p>
+        </div>
+      </section>
+
+      <section class="container grid-2">
+   
+
+        <form class="card form" id="registration-form" method="POST" action="{{ url_for('register') }}">
+          <fieldset>
+            <legend>Account Details</legend>
+            <label for="role">Role</label>
+            <select id="role" name="role" required> <option value="" disabled selected>Select a role</option>
+               <option value="provider">Food Provider</option>
+               <option value="admin">Organization Admin</option>
+               <option value="volunteer">Volunteer</option>
+           </select>
+        
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required /> <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.org" required /> <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required /> <div class="role-conditional" id="provider-fields" hidden>
+            <label for="location">Provider Location</label>
+            <input id="location" name="location" type="text" placeholder="123 Main St, City" /> <label for="license">Health/Safety License (optional)</label>
+            <input id="license" name="license" type="text" placeholder="License ID" /> </div>
+        </fieldset>
+
+       
+
+     <form method="POST" action="{{ url_for('register') }}">
+       <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+
+     {% if error %}
+     <p style="color: red; text-align: center; margin-top: 10px;">{{ error }}</p>
+     {% endif %}
+
+        <aside class="card" aria-label="Registration Info">
+          <h2>Which role should I choose?</h2>
+          <ul class="bulleted">
+            <li><strong>Food Provider</strong>: Restaurants, grocers, caterers sharing surplus food.</li>
+            <li><strong>Organization Admin</strong>: Nonprofits coordinating pickups and distribution.</li>
+            <li><strong>Volunteer</strong>: Community members helping transport and serve.</li>
+          </ul>
+          <p class="muted">You can change roles later by contacting support.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> FeedForward</p>
+      </div>
+    </footer>
+
+    
+  </body>
+  </html>
+
+
+

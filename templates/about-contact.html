@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeedForward — About & Contact</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="brand">FeedForward</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="btn btn-primary">Register</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <section id="about" class="page-header">
+        <div class="container">
+          <h1>About FeedForward</h1>
+          <p>Connecting surplus food to people who need it most.</p>
+        </div>
+      </section>
+
+      <section class="container grid-2">
+        <article class="card">
+          <h2>What we do</h2>
+          <p>
+            FeedForward bridges the gap between food providers with surplus and community organizations
+            serving people in need. Our platform reduces waste and strengthens food security.
+          </p>
+          <p>
+            This site is built for future Python backend integration, with semantic HTML5 and clean CSS
+            ready for forms, authentication, and data dashboards.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>Our impact</h2>
+          <ul class="bulleted">
+            <li>Thousands of meals redirected from waste.</li>
+            <li>Partnerships with local nonprofits and shelters.</li>
+            <li>Volunteers empowered to help their neighborhoods.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="contact" class="container">
+        <div class="card">
+          <h2>Contact us</h2>
+          <form class="form" id="contact-form" novalidate>
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Jane Doe" required />
+
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" name="contactEmail" type="email" placeholder="you@example.org" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> FeedForward</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+        var form = document.getElementById('contact-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Message sent (placeholder). Ready for backend integration.');
+          });
+        }
+      })();
+    </script>
+  </body>
+  </html>
+
+
+
